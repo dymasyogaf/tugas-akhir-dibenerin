@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import StudyBoard from '../components/StudyBoard.astro';
+import ProblemBoard from '../components/ProblemBoard.astro';
+import FeatureSpotlight from '../components/FeatureSpotlight.astro';
+import PricingTabs from '../components/PricingTabs.astro';
+import TestimonialMarquee from '../components/TestimonialMarquee.astro';
+import {
+  ABOUT_PARAGRAPHS,
+  CORE_FEATURES,
+  HOME_CHECKLIST_LEFT,
+  HOME_CHECKLIST_RIGHT,
+  HOME_STATS,
+  HOME_SUMMARY_LEFT,
+  HOME_SUMMARY_RIGHT,
+  HOME_WORKFLOW_STEPS,
+} from '../data/services';
+import {
+  HOME_PRIMARY_PACKAGES,
+  HOME_SECONDARY_PACKAGES,
+} from '../data/packages';
+import { waLink } from '../data/site';
+---
+
+<BaseLayout title="Bimbingan Skripsi dan Olah Data" currentPath="/">
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow-pill">
+          Kalau bisa lulus lebih cepat, kenapa ditunda?
+        </span>
+        <h1>
+          Tugas akhir ribet?
+          <br />
+          Sini, kita <em>benerin.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Banyak yang wisudanya ketunda gara-gara tugas akhir. Kita di sini buat
+          bantu kamu ngelewatinnya.
+          <br />
+          <br />
+          Ditemenin tim berpengalaman, dari mulai sampai lulus.
+        </p>
+        <a
+          class="button"
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Cerita dulu, yuk
+        </a>
+      </div>
+
+      <div class="hero-media">
+        <StudyBoard />
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="feature-grid">
+        {
+          CORE_FEATURES.map((item) => (
+            <article class="feature-card">
+              <div class="feature-icon">
+                <Icon name={item.icon} size={20} />
+              </div>
+              <h3>{item.title}</h3>
+              {item.description && <p>{item.description}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Split + Checklist -->
+  <section class="section section-soft">
+    <div class="wrap editorial-split">
+      <div>
+        <span class="eyebrow">Kamu juga lagi ngalamin ini?</span>
+        <h2>Judul udah ada, kok skripsi belum kelar juga?</h2>
+        <p>
+          Banyak mahasiswa terhambat bukan karena nggak mampu, tetapi karena
+          salah arah sejak awal. Kita membantu memastikan proposal dan hasil
+          penelitian pengerjaannya lebih lancar hingga ACC.
+        </p>
+        <a
+          class="button"
+          href={waLink('Halo tugasakhir dibenerin! Aku mau konsultasi dengan admin.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ngobrol sama admin
+        </a>
+      </div>
+
+      <div>
+        <ProblemBoard />
+      </div>
+
+      <div class="editorial-checklist">
+        <ul class="check-list">
+          {
+            HOME_CHECKLIST_LEFT.map((text) => (
+              <li class="check-list-item">
+                <span class="check-list-icon">
+                  <Icon name="check" size={16} />
+                </span>
+                <span>{text}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="check-list">
+          {
+            HOME_CHECKLIST_RIGHT.map((text) => (
+              <li class="check-list-item">
+                <span class="check-list-icon">
+                  <Icon name="check" size={16} />
+                </span>
+                <span>{text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Spotlight -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Kenapa dibenerin bareng kita?</h2>
+        <p>
+          Bagi kamu yang udah bekerja dan mungkin mengalami keterbatasan waktu
+          atau akses informasi, kita hadir sebagai mitra akademis yang dapat
+          diandalkan. Kita adalah tim konsultan yang siap membantu kamu mengatasi
+          kendala akademis melalui diskusi dan arahan profesional. Tujuan kita
+          membantu kamu dalam menyelesaikan perkuliahan dengan integritas dan
+          pemahaman yang mendalam.
+        </p>
+      </div>
+      <FeatureSpotlight />
+    </div>
+  </section>
+
+  <!-- About Summary -->
+  <section class="section">
+    <div class="wrap prose">
+      <span class="eyebrow">Tentang Kita</span>
+      <h2>tugasakhir dibenerin</h2>
+      {ABOUT_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <!-- Stats Band -->
+  <section class="stats-section">
+    <div class="wrap stats-grid">
+      {
+        HOME_STATS.map((stat) => (
+          <div class="stat-item">
+            <div class="stat-label">{stat.label}</div>
+            <div class="stat-value">
+              <span class="counter-num" data-target={stat.target}>
+                {stat.target}
+              </span>
+              <span class="stat-suffix">{stat.suffix}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Pricing with Interactive Tabs -->
+  <section class="section">
+    <div class="wrap">
+      <PricingTabs
+        eyebrow="Pilih bantuan yang kamu butuhin"
+        heading={'Pilih layanan yang pas\nsama kebutuhan kamu'}
+        primaryPackages={HOME_PRIMARY_PACKAGES}
+        secondaryPackages={HOME_SECONDARY_PACKAGES}
+      />
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Testimoni</span>
+        <h2>Masih ragu? Intip cerita yang udah lulus duluan.</h2>
+      </div>
+      <TestimonialMarquee />
+    </div>
+  </section>
+
+  <!-- Summary Checklist -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nggak usah bingung sendirian.</span>
+        <h2>
+          Dari proposal sampai sidang, kebutuhan konsultasimu ada di sini.
+        </h2>
+      </div>
+      <div class="summary-checklist-grid">
+        <ul class="check-list">
+          {
+            HOME_SUMMARY_LEFT.map((text) => (
+              <li class="check-list-item">
+                <span class="check-list-icon">
+                  <Icon name="check" size={16} />
+                </span>
+                <span>{text}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="check-list">
+          {
+            HOME_SUMMARY_RIGHT.map((text) => (
+              <li class="check-list-item">
+                <span class="check-list-icon">
+                  <Icon name="check" size={16} />
+                </span>
+                <span>{text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow Steps -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Bimbingan nggak perlu ribet.</h2>
+        <p>Gini cara kita mulai.</p>
+      </div>
+      <div class="feature-grid" data-workflow-steps>
+        {
+          HOME_WORKFLOW_STEPS.map((step, idx) => (
+            <article
+              class:list={[
+                'feature-card',
+                'feature-card-top',
+                { 'is-active': idx === 0 },
+              ]}
+              tabindex="0"
+            >
+              <div class="feature-icon">
+                <Icon name={step.icon} size={20} />
+              </div>
+              <span class="step-card-num">0{idx + 1}</span>
+              <h3>{step.title}</h3>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Animated counters
+  const counters = [...document.querySelectorAll<HTMLElement>('.counter-num')];
+  if (counters.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const seen = new WeakSet<Element>();
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || seen.has(entry.target)) return;
+          seen.add(entry.target);
+          const el = entry.target as HTMLElement;
+          const target = parseInt(el.dataset.target || '0', 10);
+          if (!target) return;
+          const start = performance.now();
+          const duration = 850;
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.35 },
+    );
+    counters.forEach((c) => obs.observe(c));
+  }
+
+  // Interactive workflow steps
+  const stepGrid = document.querySelector<HTMLElement>('[data-workflow-steps]');
+  if (stepGrid) {
+    const cards = [...stepGrid.querySelectorAll<HTMLElement>('.feature-card-top')];
+    cards.forEach((card, idx) => {
+      const activate = () => {
+        cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+      };
+      card.addEventListener('click', activate);
+      card.addEventListener('mouseenter', activate);
+      card.addEventListener('focus', activate);
+    });
+  }
+</script>

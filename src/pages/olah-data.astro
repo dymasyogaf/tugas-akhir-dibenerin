@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import AnalysisBoard from '../components/AnalysisBoard.astro';
+import MethodsBoard from '../components/MethodsBoard.astro';
+import ToolMarquee from '../components/ToolMarquee.astro';
+import ProcessStepper from '../components/ProcessStepper.astro';
+import PricingCard from '../components/PricingCard.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import {
+  OLAH_DATA_FAQ,
+  OLAH_DATA_INTRO_CHECKLIST,
+  OLAH_DATA_SERVICES,
+  OLAH_DATA_WHY_LIST,
+} from '../data/services';
+import { OLAH_DATA_PACKAGES } from '../data/packages';
+import { waLink } from '../data/site';
+---
+
+<BaseLayout title="Olah Data" currentPath="/olah-data/">
+  <!-- Hero -->
+  <section class="section">
+    <div class="wrap service-hero">
+      <div class="service-hero-copy">
+        <span class="eyebrow">Olah data - tugasakhir dibenerin</span>
+        <h1>Data bikin mumet? Kita bantu olah buat skripsimu.</h1>
+        <p>
+          Solusi tepat untuk skripsi dan penelitian kamu dengan analisis data
+          yang terpercaya dan mudah dipahami.
+        </p>
+        <a
+          class="button"
+          href={waLink('Halo tugasakhir dibenerin! Aku mau tanya tentang olah data, dong.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Tanya dulu aja, gratis!
+        </a>
+      </div>
+
+      <div class="service-hero-media">
+        <AnalysisBoard />
+      </div>
+    </div>
+  </section>
+
+  <!-- About Olah Data -->
+  <section class="section section-soft">
+    <div class="wrap editorial-split">
+      <div>
+        <span class="eyebrow">Tentang layanan</span>
+        <h2>Kita siapa, sih?</h2>
+        <p>
+          Kita adalah tim profesional yang berpengalaman dalam pengolahan dan
+          analisis data menggunakan berbagai software statistik dan metode
+          penelitian. Kita membantu mahasiswa, peneliti, maupun dosen dalam
+          mengubah data mentah menjadi informasi yang bermakna dan siap
+          digunakan untuk pengambilan keputusan.
+        </p>
+        <ul class="check-list">
+          {
+            OLAH_DATA_INTRO_CHECKLIST.map((item) => (
+              <li class="check-list-item">
+                <span class="check-list-icon">
+                  <Icon name="check" size={16} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <MethodsBoard />
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Kita -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Layanan Kita</h2>
+      </div>
+      <div class="service-cards-grid">
+        {
+          OLAH_DATA_SERVICES.map((svc) => (
+            <article class="service-detail-card">
+              <div class="feature-icon">
+                <Icon name={svc.icon} size={20} />
+              </div>
+              <h3>{svc.title}</h3>
+              <ul class="cs-checklist">
+                {svc.items.map((item) => (
+                  <li class="cs-item">{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Software Tools Marquee -->
+  <section class="section section-soft software-section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Tools yang kita pakai</h2>
+      </div>
+      <ToolMarquee />
+    </div>
+  </section>
+
+  <!-- Interactive 4-Step Process -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Prosesnya gimana?</h2>
+      </div>
+      <ProcessStepper />
+    </div>
+  </section>
+
+  <!-- Why Olah Data Here -->
+  <section class="section section-soft">
+    <div class="wrap prose">
+      <span class="eyebrow">Informasi</span>
+      <h2>Kenapa olah data di sini?</h2>
+      <ul class="check-list">
+        {
+          OLAH_DATA_WHY_LIST.map((item) => (
+            <li class="check-list-item">
+              <span class="check-list-icon">
+                <Icon name="check" size={16} />
+              </span>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Paket &amp; harga</h2>
+        <p>Nggak perlu kemahalan. Pilih paket sesuai kebutuhanmu.</p>
+      </div>
+      <div class="package-grid">
+        {OLAH_DATA_PACKAGES.map((pkg) => <PricingCard pkg={pkg} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>FAQ</h2>
+      </div>
+      <FaqAccordion items={OLAH_DATA_FAQ} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingTabs from '../components/PricingTabs.astro';
+import {
+  HARGA_PRIMARY_PACKAGES,
+  HARGA_SECONDARY_PACKAGES,
+} from '../data/packages';
+---
+
+<BaseLayout title="Harga" currentPath="/harga/">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>Paket &amp; harga</h1>
+      <p>Nggak perlu kemahalan. Pilih paket sesuai kebutuhanmu.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <PricingTabs
+        primaryPackages={HARGA_PRIMARY_PACKAGES}
+        secondaryPackages={HARGA_SECONDARY_PACKAGES}
+      />
+    </div>
+  </section>
+</BaseLayout>

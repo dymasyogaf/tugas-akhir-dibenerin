@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TestimonialMarquee from '../components/TestimonialMarquee.astro';
+---
+
+<BaseLayout title="Testimoni" currentPath="/testimoni/">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>Testimoni</h1>
+      <p>Ratusan mahasiswa udah buktiin: lulus tepat waktu bareng kita.</p>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Masih ragu? Intip cerita yang udah lulus duluan.</h2>
+      </div>
+      <TestimonialMarquee />
+    </div>
+  </section>
+</BaseLayout>

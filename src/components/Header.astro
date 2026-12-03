@@ -1,0 +1,92 @@
+---
+import { NAV_LINKS, WA_DIRECT } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<a class="skip" href="#main">Langsung ke isi</a>
+<div class="announcement">
+  Tugas akhir nggak harus dipikirin sendirian.{' '}
+  <a href={WA_DIRECT} target="_blank" rel="noopener noreferrer">
+    Cerita dulu, yuk!
+  </a>
+  <span aria-hidden="true"> ✳</span>
+</div>
+
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="/" aria-label="tugasakhir dibenerin, beranda">
+      <img
+        class="brand-logo"
+        src="/assets/logo.png"
+        alt="tugasakhir dibenerin."
+        width="133"
+        height="44"
+      />
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-controls="navigation"
+      aria-expanded="false"
+    >
+      Menu <span aria-hidden="true">☰</span>
+    </button>
+    <nav id="navigation" aria-label="Navigasi utama">
+      {
+        NAV_LINKS.map((item) => (
+          <a
+            href={item.href}
+            aria-current={currentPath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        class="nav-contact"
+        href="/kontak/"
+        aria-current={currentPath === '/kontak/' ? 'page' : undefined}
+      >
+        Yuk, konsultasi
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#navigation');
+
+  if (menuButton && navigation) {
+    const closeMenu = () => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      navigation.classList.remove('is-open');
+    };
+
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navigation.classList.toggle('is-open', open);
+    });
+
+    navigation.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) closeMenu();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target as HTMLElement).closest('.nav-wrap')) closeMenu();
+    });
+  }
+</script>

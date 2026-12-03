@@ -1,0 +1,237 @@
+---
+import Icon from './Icon.astro';
+
+const MILESTONES = [
+  {
+    code: '01',
+    short: 'Bab I',
+    stage: 'TAHAP 01 · TITIK MULAI',
+    badge: 'Panduan Kampus',
+    title: 'Judul, Gap Riset & Rumusan Masalah',
+    desc: 'Susun arah penelitian sejak awal biar judul cepat disetujui dosen pembimbing.',
+  },
+  {
+    code: '02',
+    short: 'Proposal',
+    stage: 'TAHAP 02 · BAB II–III',
+    badge: 'Siap Sempro',
+    title: 'Landasan Teori & Metode Penelitian',
+    desc: 'Rapikan referensi jurnal relevan, kerangka berpikir, dan instrumen sebelum seminar proposal.',
+  },
+  {
+    code: '03',
+    short: 'Hasil',
+    stage: 'TAHAP 03 · BAB IV–V',
+    badge: 'Free Revisi',
+    title: 'Pembahasan & Urai Catatan Dosbing',
+    desc: 'Bahas hasil penelitian dan kerjakan revisi satu per satu sampai naskah runtut dan matang.',
+  },
+  {
+    code: '04',
+    short: 'Sidang',
+    stage: 'TAHAP 04 · FINALISASI',
+    badge: 'Garansi ACC',
+    title: 'Simulasi Tanya Jawab & Siap Wisuda',
+    desc: 'Latihan menjawab pertanyaan penguji biar percaya diri saat sidang akhir.',
+  },
+];
+
+const GUARANTEES = [
+  { icon: 'shield_check' as const, label: 'Garansi ACC' },
+  { icon: 'refresh' as const, label: 'Free Revisi' },
+  { icon: 'lock' as const, label: 'Privasi 100%' },
+];
+---
+
+<div class="code-visual">
+  <div
+    class="bimbingan-board"
+    data-bimbingan-board
+    role="region"
+    aria-label="Alur bimbingan skripsi: dari Bab I, Proposal, Hasil penelitian, hingga siap Sidang."
+  >
+    <div class="bimbingan-head">
+      <div class="bimbingan-head-brand">
+        <span class="bimbingan-head-icon" aria-hidden="true">
+          <Icon name="grad" size={20} />
+        </span>
+        <span>PENDAMPINGAN TERARAH · 1:1</span>
+      </div>
+      <span class="bimbingan-mentor-pill">250+ Konsultan</span>
+    </div>
+
+    <div class="bimbingan-title">
+      Bukan dikerjain.
+      <br />
+      <em class="story-underline">Dibimbing sampai ACC.</em>
+    </div>
+
+    <div class="bimbingan-rail" role="tablist" aria-label="Tahapan bimbingan skripsi">
+      <div class="bimbingan-track" aria-hidden="true">
+        <span class="bimbingan-track-fill" data-bimbingan-fill />
+      </div>
+
+      {
+        MILESTONES.map((item, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['bimbingan-node', { 'is-active': idx === 0 }]}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-bimbingan-node={idx}
+            data-stage={item.stage}
+            data-badge={item.badge}
+            data-title={item.title}
+            data-desc={item.desc}
+          >
+            <span class="bimbingan-dot" aria-hidden="true">
+              {item.code}
+            </span>
+            <span class="bimbingan-node-label">{item.short}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="bimbingan-panel" role="tabpanel" data-bimbingan-panel>
+      <div class="bimbingan-panel-top">
+        <span class="bimbingan-stage-kicker" data-bimbingan-stage>
+          {MILESTONES[0].stage}
+        </span>
+        <span class="bimbingan-stage-badge" data-bimbingan-badge>
+          {MILESTONES[0].badge}
+        </span>
+      </div>
+      <h4 class="bimbingan-panel-title" data-bimbingan-title>
+        {MILESTONES[0].title}
+      </h4>
+      <p class="bimbingan-panel-desc" data-bimbingan-desc>
+        {MILESTONES[0].desc}
+      </p>
+      <span class="bimbingan-panel-bar" data-bimbingan-bar aria-hidden="true" />
+    </div>
+
+    <div class="bimbingan-guarantees">
+      {
+        GUARANTEES.map((g) => (
+          <div class="bimbingan-guarantee-pill">
+            <Icon name={g.icon} size={15} />
+            <span>{g.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  const reducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document
+    .querySelectorAll<HTMLElement>('[data-bimbingan-board]')
+    .forEach((board) => {
+      const nodes = [
+        ...board.querySelectorAll<HTMLButtonElement>('[data-bimbingan-node]'),
+      ];
+      const fillEl = board.querySelector<HTMLElement>('[data-bimbingan-fill]');
+      const panelEl = board.querySelector<HTMLElement>('[data-bimbingan-panel]');
+      const stageEl = board.querySelector<HTMLElement>('[data-bimbingan-stage]');
+      const badgeEl = board.querySelector<HTMLElement>('[data-bimbingan-badge]');
+      const titleEl = board.querySelector<HTMLElement>('[data-bimbingan-title]');
+      const descEl = board.querySelector<HTMLElement>('[data-bimbingan-desc]');
+      const barEl = board.querySelector<HTMLElement>('[data-bimbingan-bar]');
+
+      if (
+        !nodes.length ||
+        !panelEl ||
+        !stageEl ||
+        !badgeEl ||
+        !titleEl ||
+        !descEl
+      ) {
+        return;
+      }
+
+      let activeIdx = 0;
+      let paused = false;
+      let timerId: number | undefined;
+      const CYCLE_MS = 3600;
+
+      const restartBar = () => {
+        if (!barEl) return;
+        barEl.style.animation = 'none';
+        void barEl.offsetWidth;
+        barEl.style.animation = '';
+      };
+
+      const setMilestone = (idx: number, animate = true) => {
+        activeIdx = (idx + nodes.length) % nodes.length;
+
+        nodes.forEach((btn, i) => {
+          const isActive = i === activeIdx;
+          const isDone = i < activeIdx;
+          btn.classList.toggle('is-active', isActive);
+          btn.classList.toggle('is-done', isDone);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+
+        if (fillEl) {
+          const pct =
+            nodes.length > 1 ? (activeIdx / (nodes.length - 1)) * 100 : 0;
+          fillEl.style.width = `${pct}%`;
+        }
+
+        const current = nodes[activeIdx];
+        stageEl.textContent = current.dataset.stage ?? '';
+        badgeEl.textContent = current.dataset.badge ?? '';
+        titleEl.textContent = current.dataset.title ?? '';
+        descEl.textContent = current.dataset.desc ?? '';
+
+        restartBar();
+
+        if (animate && !reducedMotion) {
+          panelEl.classList.remove('is-switching');
+          void panelEl.offsetWidth;
+          panelEl.classList.add('is-switching');
+        }
+      };
+
+      const startCycle = () => {
+        if (reducedMotion) return;
+        window.clearInterval(timerId);
+        timerId = window.setInterval(() => {
+          if (!paused) setMilestone(activeIdx + 1, true);
+        }, CYCLE_MS);
+      };
+
+      nodes.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          setMilestone(idx, true);
+          startCycle();
+        });
+      });
+
+      board.addEventListener('mouseenter', () => {
+        paused = true;
+        board.classList.add('is-paused');
+      });
+      board.addEventListener('mouseleave', () => {
+        paused = false;
+        board.classList.remove('is-paused');
+      });
+      board.addEventListener('focusin', () => {
+        paused = true;
+        board.classList.add('is-paused');
+      });
+      board.addEventListener('focusout', (e) => {
+        if (!board.contains((e as FocusEvent).relatedTarget as Node | null)) {
+          paused = false;
+          board.classList.remove('is-paused');
+        }
+      });
+
+      startCycle();
+    });
+</script>

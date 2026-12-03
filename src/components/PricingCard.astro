@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import type { PricingPackage } from '../data/packages';
+import { waLink } from '../data/site';
+
+interface Props {
+  pkg: PricingPackage;
+}
+
+const { pkg } = Astro.props;
+const features = pkg.features ?? [];
+const hasExtra = features.length > 4;
+---
+
+<article
+  class:list={[
+    'package-card',
+    {
+      'is-recommended': pkg.recommended,
+      'no-badge': !pkg.recommended,
+    },
+  ]}
+>
+  {pkg.recommended && <span class="recommendation">Paket rekomendasi</span>}
+
+  <div class="package-intro">
+    <h3>{pkg.title}</h3>
+    {pkg.description && <p>{pkg.description}</p>}
+  </div>
+
+  <div class="package-cost">
+    <span class="package-cost-label">mulai dari</span>
+    <strong class="package-price">{pkg.price}</strong>
+    {pkg.priceNote && <span class="package-cost-note">{pkg.priceNote}</span>}
+  </div>
+
+  <div class="package-cta">
+    <a
+      class="button"
+      href={waLink(pkg.ctaTopic)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {pkg.ctaLabel}
+    </a>
+  </div>
+
+  {
+    features.length > 0 && (
+      <div class:list={['package-features', { 'is-collapsed': hasExtra }]}>
+        <h4>Yang kamu dapat</h4>
+        <ul class="check-list">
+          {features.map((feat, idx) => (
+            <li
+              class:list={[
+                'check-list-item',
+                { 'is-extra-feature': idx >= 4 },
+              ]}
+            >
+              <span class="check-list-icon">
+                <Icon name="check" size={16} />
+              </span>
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+        {hasExtra && (
+          <button
+            type="button"
+            class="feature-expand-btn"
+            aria-expanded="false"
+            data-extra-count={features.length - 4}
+          >
+            Lihat {features.length - 4} fasilitas lainnya +
+          </button>
+        )}
+      </div>
+    )
+  }
+</article>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.feature-expand-btn').forEach((btn) => {
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      const box = btn.closest('.package-features');
+      if (!box) return;
+      const collapsed = box.classList.toggle('is-collapsed');
+      const isOpen = !collapsed;
+      const extraCount = btn.dataset.extraCount ?? '';
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.textContent = isOpen
+        ? 'Tampilkan lebih ringkas −'
+        : `Lihat ${extraCount} fasilitas lainnya +`;
+    });
+  });
+</script>

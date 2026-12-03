@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+
+const METHODS = [
+  {
+    icon: 'chart' as const,
+    title: 'Analisis kuantitatif',
+    desc: 'Validitas, reliabilitas, asumsi klasik, regresi, & SEM',
+  },
+  {
+    icon: 'note' as const,
+    title: 'Analisis kualitatif',
+    desc: 'Coding wawancara, analisis tematik, & reduksi data',
+  },
+  {
+    icon: 'book' as const,
+    title: 'Interpretasi Bab IV',
+    desc: 'Penjelasan hasil uji yang runtut dan siap sidang',
+  },
+];
+---
+
+<div class="code-visual">
+  <div
+    class="analysis-board methods-board"
+    data-methods-board
+    role="region"
+    aria-label="Pendampingan olah data kuantitatif, kualitatif, dan interpretasi Bab IV."
+  >
+    <div class="analysis-head">
+      <Icon name="book" size={22} />
+      <span>CAKUPAN PENDAMPINGAN DATA</span>
+    </div>
+    <div class="analysis-title">
+      Metode jelas.
+      <br />
+      <em>Hasil siap dibahas.</em>
+    </div>
+    <div class="methods-list">
+      {
+        METHODS.map((item, idx) => (
+          <button
+            type="button"
+            class:list={['board-row', 'method-row', { 'is-active': idx === 0 }]}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            data-method-row={idx}
+          >
+            <span class="board-row-icon">
+              <Icon name={item.icon} size={17} />
+            </span>
+            <span class="method-row-copy">
+              <b>{item.title}</b>
+              <small>{item.desc}</small>
+            </span>
+            <span class="board-check">
+              <Icon name="check" size={16} />
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="analysis-footer">
+      Konsultasi hingga revisi · Privasi data terjaga
+    </div>
+  </div>
+</div>
+
+<script>
+  const reducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-methods-board]').forEach((board) => {
+    const rows = [...board.querySelectorAll<HTMLButtonElement>('[data-method-row]')];
+    if (!rows.length) return;
+
+    let activeIdx = 0;
+    let paused = false;
+    let timerId: number | undefined;
+
+    const activate = (idx: number) => {
+      activeIdx = (idx + rows.length) % rows.length;
+      rows.forEach((row, i) => {
+        const active = i === activeIdx;
+        row.classList.toggle('is-active', active);
+        row.setAttribute('aria-pressed', String(active));
+      });
+    };
+
+    const start = () => {
+      if (reducedMotion) return;
+      window.clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        if (!paused) activate(activeIdx + 1);
+      }, 3200);
+    };
+
+    rows.forEach((row, idx) => {
+      row.addEventListener('click', () => {
+        activate(idx);
+        start();
+      });
+      row.addEventListener('mouseenter', () => activate(idx));
+    });
+
+    board.addEventListener('mouseenter', () => {
+      paused = true;
+    });
+    board.addEventListener('mouseleave', () => {
+      paused = false;
+    });
+    board.addEventListener('focusin', () => {
+      paused = true;
+    });
+    board.addEventListener('focusout', (e) => {
+      if (!board.contains(e.relatedTarget as Node | null)) paused = false;
+    });
+
+    start();
+  });
+</script>

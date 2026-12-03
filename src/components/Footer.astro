@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import { FOOTER_LINKS, SITE, WA_DIRECT, waLink } from '../data/site';
+
+interface Props {
+  showClosing?: boolean;
+}
+
+const { showClosing = true } = Astro.props;
+---
+
+{
+  showClosing && (
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <div class="closing-copy">
+          <span class="eyebrow">Mau bahas tugas akhirmu?</span>
+          <h2>
+            Ceritakan bagian
+            <br />
+            yang masih bikin mentok.
+          </h2>
+          <p>Kirim tahap penelitian, catatan revisi, dan deadline kamu ke admin.</p>
+        </div>
+
+        <a
+          class="button closing-cta"
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="whatsapp" size={18} />
+          <span>Konsultasi lewat WhatsApp</span>
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<footer>
+  <div class="wrap footer-main">
+    <div>
+      <a class="brand" href="/" aria-label="tugasakhir dibenerin, beranda">
+        <img
+          class="brand-logo"
+          src="/assets/logo.png"
+          alt="tugasakhir dibenerin."
+          width="133"
+          height="44"
+        />
+      </a>
+      <p>Pendampingan skripsi &amp; olah data terarah.</p>
+    </div>
+
+    <div>
+      <h3>Info</h3>
+      {FOOTER_LINKS.map((item) => <a href={item.href}>{item.label}</a>)}
+    </div>
+
+    <div>
+      <h3>Kontak</h3>
+      <a href={WA_DIRECT} target="_blank" rel="noopener noreferrer">
+        {SITE.whatsappDisplay}
+      </a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <p>
+        08.00–16.00 WIB · {SITE.location}
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© 2026 {SITE.name}.</span>
+    <a href="#main">Balik ke atas ↑</a>
+  </div>
+</footer>
+
+<a
+  class="floating-chat"
+  href={WA_DIRECT}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat admin di WhatsApp"
+>
+  <Icon name="whatsapp" size={18} />
+  <span>Chat admin</span>
+</a>

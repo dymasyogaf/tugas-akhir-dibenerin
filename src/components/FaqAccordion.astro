@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+  open?: boolean;
+}
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="faq-list">
+  {
+    items.map((item) => (
+      <details class="faq-item" open={item.open}>
+        <summary>
+          <span>{item.question}</span>
+          <span aria-hidden="true">
+            <span class="faq-icon-minus">
+              <Icon name="minus" size={16} />
+            </span>
+            <span class="faq-icon-plus">
+              <Icon name="plus" size={16} />
+            </span>
+          </span>
+        </summary>
+        <div class="faq-answer">{item.answer}</div>
+      </details>
+    ))
+  }
+</div>

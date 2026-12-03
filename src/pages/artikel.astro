@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SEARCH_INDEX, SITE, WA_DIRECT } from '../data/site';
+---
+
+<BaseLayout title="Artikel" currentPath="/artikel/">
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>Artikel</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap article-layout">
+      <div class="article-empty">
+        <h2>Artikel belum tersedia.</h2>
+        <p>
+          Ada yang mau ditanyakan soal tugas akhir? Kamu bisa langsung ngobrol
+          dengan admin.
+        </p>
+        <a
+          class="button"
+          href={WA_DIRECT}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Tanya lewat WhatsApp
+        </a>
+      </div>
+
+      <aside class="article-sidebar">
+        <form class="local-search" action="#" role="search" data-local-search>
+          <label for="search-artikel">Cari di website</label>
+          <div class="search-row">
+            <input
+              id="search-artikel"
+              name="s"
+              type="search"
+              placeholder="Skripsi, olah data, harga…"
+            />
+            <button class="button" type="submit">Cari</button>
+          </div>
+        </form>
+
+        <div class="newsletter-box">
+          <h3>
+            Mau info, kabar terbaru, dan insight gratis? Ikutan newsletter kita,
+            yuk.
+          </h3>
+          <form
+            class="newsletter-form"
+            action={`mailto:${SITE.email}`}
+            method="get"
+            aria-label="Newsletter"
+          >
+            <label for="newsletter-name">Nama</label>
+            <input
+              id="newsletter-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Nama kamu"
+            />
+            <label for="newsletter-email">Email</label>
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Alamat email kamu"
+              required
+            />
+            <button class="button" type="submit">Ikutan newsletter</button>
+            <p class="fineprint">
+              Lanjutkan lewat aplikasi email untuk meminta info newsletter.
+            </p>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ searchPages: SEARCH_INDEX, siteEmail: SITE.email }}>
+  document.querySelectorAll('[data-local-search]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input[type=search]');
+      const query = (input?.value || '').trim().toLocaleLowerCase('id');
+      let results = form.querySelector('.search-results');
+      if (!results) {
+        results = document.createElement('div');
+        results.className = 'search-results';
+        results.setAttribute('role', 'status');
+        form.append(results);
+      }
+      results.replaceChildren();
+      const words = query.split(/\s+/).filter(Boolean);
+      const matches = query
+        ? searchPages.filter((page) =>
+            words.some((word) =>
+              `${page.label} ${page.keywords}`
+                .toLocaleLowerCase('id')
+                .includes(word),
+            ),
+          )
+        : [];
+      if (!matches.length) {
+        results.textContent = query
+          ? 'Belum ada hasil yang cocok. Coba kata lain, ya.'
+          : 'Tulis kata yang mau dicari dulu, ya.';
+      }
+      for (const page of matches) {
+        const link = document.createElement('a');
+        link.textContent = page.label;
+        link.href = page.href;
+        results.append(link);
+      }
+    });
+  });
+
+  document.querySelectorAll('.newsletter-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const subject = 'Ikutan newsletter tugasakhir dibenerin';
+      const body = `Halo tugasakhir dibenerin! Aku ${name}.\nAku mau minta info newsletter.\nEmail: ${email}`;
+      window.location.href = `mailto:${siteEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  });
+</script>

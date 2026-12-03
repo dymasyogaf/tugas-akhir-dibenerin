@@ -1,0 +1,125 @@
+---
+import PricingCard from './PricingCard.astro';
+import type { PricingPackage } from '../data/packages';
+
+interface Props {
+  primaryPackages: PricingPackage[];
+  secondaryPackages: PricingPackage[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const { primaryPackages, secondaryPackages, eyebrow, heading } = Astro.props;
+---
+
+<div class="pricing-switcher" data-pricing-switcher>
+  {
+    (eyebrow || heading) && (
+      <div class="section-head">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        {heading && (
+          <h2>
+            {heading.split('\n').map((line, i) => (
+              <>
+                {i > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </h2>
+        )}
+      </div>
+    )
+  }
+
+  <div class="pricing-tabs" role="tablist" aria-label="Kategori paket layanan">
+    <button
+      type="button"
+      class="pricing-tab is-active"
+      role="tab"
+      aria-selected="true"
+      data-mode="bimbingan"
+    >
+      Bimbingan Skripsi
+    </button>
+    <button
+      type="button"
+      class="pricing-tab"
+      role="tab"
+      aria-selected="false"
+      data-mode="olahdata"
+    >
+      Olah Data &amp; Parafrase
+    </button>
+    <button
+      type="button"
+      class="pricing-tab"
+      role="tab"
+      aria-selected="false"
+      data-mode="semua"
+    >
+      Semua Paket
+    </button>
+  </div>
+
+  <div class="pricing-group" data-group="bimbingan">
+    <div
+      class:list={[
+        'package-grid',
+        { 'is-two-col': primaryPackages.length === 2 },
+      ]}
+    >
+      {primaryPackages.map((pkg) => <PricingCard pkg={pkg} />)}
+    </div>
+  </div>
+
+  <div class="pricing-group is-tab-hidden" data-group="olahdata">
+    <div
+      class:list={[
+        'package-grid',
+        { 'is-two-col': secondaryPackages.length === 2 },
+      ]}
+    >
+      {secondaryPackages.map((pkg) => <PricingCard pkg={pkg} />)}
+    </div>
+  </div>
+</div>
+
+<script>
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-pricing-switcher]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.pricing-tab')];
+    const primary = root.querySelector<HTMLElement>('[data-group="bimbingan"]');
+    const secondary = root.querySelector<HTMLElement>('[data-group="olahdata"]');
+    if (!tabs.length || !primary || !secondary) return;
+
+    const setMode = (modeId: string) => {
+      tabs.forEach((btn) => {
+        const active = btn.dataset.mode === modeId;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      const showPrimary = modeId === 'bimbingan' || modeId === 'semua';
+      const showSecondary = modeId === 'olahdata' || modeId === 'semua';
+      primary.classList.toggle('is-tab-hidden', !showPrimary);
+      secondary.classList.toggle('is-tab-hidden', !showSecondary);
+
+      [primary, secondary].forEach((sec) => {
+        if (!sec.classList.contains('is-tab-hidden') && !prefersReducedMotion) {
+          sec.classList.remove('is-switching');
+          void sec.offsetWidth;
+          sec.classList.add('is-switching');
+        }
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.mode) setMode(btn.dataset.mode);
+      });
+    });
+  });
+</script>

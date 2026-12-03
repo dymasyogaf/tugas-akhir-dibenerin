@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { waLink } from '../data/site';
+---
+
+<BaseLayout title="Halaman Tidak Ditemukan" currentPath="/404/" noindex={true}>
+  <section class="section">
+    <div class="wrap">
+      <div class="article-empty" style="max-width: 680px;">
+        <span class="eyebrow">404 · Halaman tidak ditemukan</span>
+        <h2>Halaman yang kamu cari nggak ada di sini.</h2>
+        <p>
+          Coba kembali ke beranda atau ceritain langsung kebutuhan tugas akhirmu
+          ke admin via WhatsApp.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="button" href="/">Kembali ke Beranda</a>
+          <a
+            class="button button-outline"
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat admin di WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

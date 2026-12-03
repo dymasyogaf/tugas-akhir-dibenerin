@@ -1,0 +1,224 @@
+---
+const FLOW_STEPS = [
+  {
+    num: '01',
+    kicker: 'BAHAN PENELITIAN',
+    title: 'Data kamu',
+    detail:
+      'Kirim data & kebutuhan analisis—kuantitatif atau kualitatif, privasi terjaga.',
+    tags: ['Kuantitatif & Kualitatif', 'Rahasia Terjamin'],
+  },
+  {
+    num: '02',
+    kicker: 'SESUAI METODE',
+    title: 'Analisis',
+    detail:
+      'Diolah pakai metode ilmiah yang pas sama rumusan masalahmu—bukan asal keluar angka.',
+    tags: ['Validitas & Asumsi Klasik', 'Regresi & SEM', 'Coding Tematik'],
+  },
+  {
+    num: '03',
+    kicker: 'BAHAS BARENG',
+    title: 'Interpretasi',
+    detail:
+      'Hasil rapi, sistematis, dan interpretasi Bab IV yang siap dibahas sampai revisi beres.',
+    tags: ['Interpretasi Bab IV', 'Konsultasi Revisi'],
+  },
+];
+
+const TOOLS = ['SPSS', 'SmartPLS', 'Eviews', 'AMOS'];
+---
+
+<div class="code-visual">
+  <div
+    class="analysis-board analysis-board--story"
+    data-analysis-board
+    data-step="0"
+    role="region"
+    aria-label="Alur olah data: data kamu, analisis sesuai metode, dan interpretasi siap Bab IV."
+  >
+    <div class="analysis-head analysis-head--story">
+      <div class="analysis-head-left">
+        <span class="analysis-head-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" class="chart-anim-svg">
+            <path d="M4 3v17h17" class="chart-axis" />
+            <path d="M8 16v-4" class="chart-bar chart-bar-1" />
+            <path d="M13 16V8" class="chart-bar chart-bar-2" />
+            <path d="M18 16V5" class="chart-bar chart-bar-3" />
+          </svg>
+        </span>
+        <span>NGGAK CUMA DAPAT OUTPUT.</span>
+      </div>
+      <span class="analysis-step-badge" data-step-badge>Tahap 01/03</span>
+    </div>
+
+    <div class="analysis-title analysis-title--story">
+      Hasilnya dibaca.
+      <br />
+      <em class="story-underline">Maknanya dipahami.</em>
+    </div>
+
+    <div class="analysis-flow analysis-flow--story">
+      {
+        FLOW_STEPS.map((step, idx) => (
+          <>
+            <button
+              type="button"
+              class:list={['story-step', { 'is-active': idx === 0 }]}
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              data-story-step={idx}
+              data-num={step.num}
+            >
+              <div class="story-step-top">
+                <span class="story-step-num" aria-hidden="true">
+                  {step.num}
+                </span>
+                <span class="story-step-head">
+                  <small>{step.kicker}</small>
+                  <b>{step.title}</b>
+                </span>
+                <span class="story-step-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="story-step-expand">
+                <div class="story-step-expand-inner">
+                  <p class="story-step-desc">{step.detail}</p>
+                  <div class="story-step-tags">
+                    {step.tags.map((tag) => (
+                      <span class="story-tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <span class="story-step-bar" aria-hidden="true" />
+            </button>
+
+            {idx < FLOW_STEPS.length - 1 && (
+              <span
+                class:list={['flow-line', 'flow-line--story', { 'is-lit': idx === 0 }]}
+                data-flow-line={idx}
+                aria-hidden="true"
+              >
+                <span class="flow-pulse" />
+              </span>
+            )}
+          </>
+        ))
+      }
+    </div>
+
+    <div class="analysis-footer analysis-footer--story">
+      <div class="story-tools" aria-label="Software analisis">
+        {
+          TOOLS.map((tool, idx) => (
+            <span class:list={['story-tool', { 'is-active': idx === 0 }]}>
+              {tool}
+            </span>
+          ))
+        }
+      </div>
+      <div class="story-guarantee">
+        <span>Rata-rata 2–5 hari</span>
+        <b>Konsultasi hingga revisi</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const reducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-analysis-board]').forEach((board) => {
+    const steps = [...board.querySelectorAll<HTMLButtonElement>('[data-story-step]')];
+    const lines = [...board.querySelectorAll<HTMLElement>('[data-flow-line]')];
+    const tools = [...board.querySelectorAll<HTMLElement>('.story-tool')];
+    const badge = board.querySelector<HTMLElement>('[data-step-badge]');
+    if (!steps.length) return;
+
+    let activeIdx = 0;
+    let timerId: number | undefined;
+    let paused = false;
+    const CYCLE_MS = 3600;
+
+    const restartBar = (stepEl: HTMLElement) => {
+      const bar = stepEl.querySelector<HTMLElement>('.story-step-bar');
+      if (!bar) return;
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    };
+
+    const setStep = (idx: number) => {
+      activeIdx = (idx + steps.length) % steps.length;
+      board.dataset.step = String(activeIdx);
+
+      steps.forEach((btn, i) => {
+        const isActive = i === activeIdx;
+        const isDone = i < activeIdx;
+        btn.classList.toggle('is-active', isActive);
+        btn.classList.toggle('is-done', isDone);
+        btn.setAttribute('aria-expanded', String(isActive));
+        if (isActive) restartBar(btn);
+      });
+
+      lines.forEach((line, i) => {
+        line.classList.toggle('is-lit', i <= activeIdx);
+      });
+
+      tools.forEach((tool, i) => {
+        tool.classList.toggle('is-active', i === activeIdx % tools.length);
+      });
+
+      if (badge) {
+        const num = steps[activeIdx]?.dataset.num ?? '01';
+        badge.textContent = `Tahap ${num}/0${steps.length}`;
+      }
+    };
+
+    const startCycle = () => {
+      if (reducedMotion) return;
+      window.clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        if (!paused) setStep(activeIdx + 1);
+      }, CYCLE_MS);
+    };
+
+    steps.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        setStep(idx);
+        startCycle();
+      });
+    });
+
+    board.addEventListener('mouseenter', () => {
+      paused = true;
+      board.classList.add('is-paused');
+    });
+
+    board.addEventListener('mouseleave', () => {
+      paused = false;
+      board.classList.remove('is-paused');
+    });
+
+    board.addEventListener('focusin', () => {
+      paused = true;
+      board.classList.add('is-paused');
+    });
+
+    board.addEventListener('focusout', (e) => {
+      if (!board.contains(e.relatedTarget as Node | null)) {
+        paused = false;
+        board.classList.remove('is-paused');
+      }
+    });
+
+    startCycle();
+  });
+</script>

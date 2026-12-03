@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, WA_DIRECT } from '../data/site';
+---
+
+<BaseLayout title="Kontak" currentPath="/kontak/" showClosing={false}>
+  <section class="page-intro">
+    <div class="wrap">
+      <h1>Kontak</h1>
+      <p>Cerita aja dulu, kamu lagi butuh bantuan apa?</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-layout">
+      <div>
+        <span class="eyebrow">Yuk, ngobrol sama kita.</span>
+        <h2>Ceritain kendalanya, kita bantu cari langkah lanjutnya.</h2>
+
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <Icon name="mail" size={19} />
+            </div>
+            <div>
+              <div class="contact-method-label">Email</div>
+              <div class="contact-method-value">
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <Icon name="chat" size={19} />
+            </div>
+            <div>
+              <div class="contact-method-label">WhatsApp aja</div>
+              <div class="contact-method-value">
+                <a href={WA_DIRECT} target="_blank" rel="noopener noreferrer">
+                  {SITE.whatsappDisplay}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <Icon name="clock" size={19} />
+            </div>
+            <div>
+              <div class="contact-method-label">Jam ngobrol sama admin</div>
+              <div class="contact-method-value">{SITE.hours}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <form class="consult-form-card" id="consult-form" novalidate>
+          <h3>Kirim pesan cepat</h3>
+          <p>Isi singkat di bawah, langsung terhubung ke WhatsApp admin.</p>
+
+          <div class="cf-field">
+            <label for="name">Nama panggilan</label>
+            <input
+              autocomplete="name"
+              id="name"
+              name="name"
+              placeholder="Contoh: Raka"
+              required
+              type="text"
+            />
+          </div>
+
+          <div class="cf-field">
+            <label for="service">Butuh bantuan apa?</label>
+            <select id="service" name="service">
+              <option value="Bimbingan Skripsi">Bimbingan Skripsi</option>
+              <option value="Olah Data Skripsi">Olah Data Skripsi</option>
+              <option value="Karya Tulis Ilmiah">Karya Tulis Ilmiah</option>
+              <option value="Parafrase Manual">Parafrase Manual</option>
+              <option value="Konsultasi Umum">Konsultasi Umum</option>
+            </select>
+          </div>
+
+          <div class="cf-field">
+            <label for="message">Ceritain kendalanya</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Misal: lagi nyusun Bab III, butuh arahan metode atau olah data..."
+              required
+              rows="4"
+            ></textarea>
+          </div>
+
+          <button class="button" type="submit">Lanjut ke WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ whatsappNumber: SITE.whatsappNumber }}>
+  const form = document.querySelector('#consult-form');
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const fields = new FormData(form);
+      const name = String(fields.get('name') || '').trim();
+      const message = String(fields.get('message') || '').trim();
+      if (!name || !message) {
+        const field = form.querySelector(!name ? '#name' : '#message');
+        if (field) {
+          field.setCustomValidity('Isi ceritamu dulu, ya.');
+          field.reportValidity();
+          field.addEventListener(
+            'input',
+            () => field.setCustomValidity(''),
+            { once: true },
+          );
+        }
+        return;
+      }
+      const text = `Halo tugasakhir dibenerin! Aku ${name}.\nButuh bantuan: ${fields.get('service')}.\n\n${message}`;
+      window.location.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    });
+  }
+</script>

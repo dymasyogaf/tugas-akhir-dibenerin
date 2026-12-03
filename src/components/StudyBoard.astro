@@ -1,0 +1,176 @@
+---
+import Icon from './Icon.astro';
+
+const TILES = [
+  {
+    label: 'Titik mulai',
+    title: 'Judul',
+    detail: 'Temukan fokus riset',
+    hint: 'Mulai dari penentuan judul, research gap, dan rumusan masalah.',
+  },
+  {
+    label: 'Arah riset',
+    title: 'Metode',
+    detail: 'Sesuaikan kebutuhan',
+    hint: 'Pilih metode penelitian, instrumen, dan teknik analisis yang tepat.',
+  },
+  {
+    label: 'Langkah lanjut',
+    title: 'Revisi',
+    detail: 'Bahas satu per satu',
+    hint: 'Urai catatan dosen pembimbing satu per satu sampai ACC sidang.',
+  },
+];
+---
+
+<div class="code-visual">
+  <div
+    class="study-board"
+    role="img"
+    aria-label="Gambaran pendampingan: tentukan judul, pilih metode, dan bahas revisi serta referensi penelitian."
+  >
+    <div class="board-sticker sticker-top">
+      <Icon name="chat" size={22} />
+      <div>
+        <small>CATATAN DOSBING</small>
+        <b>Dibahas satu-satu.</b>
+      </div>
+    </div>
+
+    <div class="board-shell">
+      <div class="board-top">
+        <span>DARI JUDUL SAMPAI SIDANG</span>
+        <span class="board-label">Bareng kamu.</span>
+      </div>
+      <div class="board-body">
+        <div class="board-rail" aria-hidden="true">
+          <span><Icon name="book" size={19} /></span>
+          <span><Icon name="note" size={19} /></span>
+          <span><Icon name="chart" size={19} /></span>
+        </div>
+        <div class="board-content">
+          <span class="board-kicker">GAMBARAN ALUR BIMBINGAN</span>
+          <div class="board-title">
+            Biar jelas
+            <br />
+            langkah berikutnya.
+          </div>
+          <div class="board-tiles">
+            {
+              TILES.map((tile, idx) => (
+                <div
+                  class:list={['board-tile', { 'is-active': idx === 0 }]}
+                  tabindex="0"
+                  role="button"
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  data-hint={tile.hint}
+                >
+                  <span>{tile.label}</span>
+                  <strong>{tile.title}</strong>
+                  <small>{tile.detail}</small>
+                </div>
+              ))
+            }
+          </div>
+          <p class="board-interactive-hint" data-study-hint>
+            {TILES[0].hint}
+          </p>
+          <div class="board-section-label">Yang kita bahas bareng</div>
+          <div class="board-row">
+            <span class="board-row-icon"><Icon name="book" size={17} /></span>
+            <div>
+              <b>Referensi yang relevan</b>
+              <small>Biar landasan risetnya jelas</small>
+            </div>
+            <span class="board-check"><Icon name="check" size={16} /></span>
+          </div>
+          <div class="board-row">
+            <span class="board-row-icon"><Icon name="note" size={17} /></span>
+            <div>
+              <b>Catatan dari dosbing</b>
+              <small>Jadi panduan diskusi berikutnya</small>
+            </div>
+            <span class="board-check"><Icon name="check" size={16} /></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-sticker sticker-bottom">
+      <span class="sticker-tick"><Icon name="check" size={15} /></span>
+      <b>
+        Nggak harus
+        <br />
+        semuanya sekaligus.
+      </b>
+    </div>
+  </div>
+</div>
+
+<script>
+  const reducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.study-board').forEach((board) => {
+    const tiles = [...board.querySelectorAll<HTMLElement>('.board-tile')];
+    const hint = board.querySelector<HTMLElement>('[data-study-hint]');
+    if (!tiles.length || !hint) return;
+
+    let activeIdx = 0;
+    let paused = false;
+    let timerId: number | undefined;
+
+    const activate = (idx: number, animate = true) => {
+      activeIdx = (idx + tiles.length) % tiles.length;
+      tiles.forEach((tile, i) => {
+        const active = i === activeIdx;
+        tile.classList.toggle('is-active', active);
+        tile.setAttribute('aria-pressed', String(active));
+      });
+      hint.textContent = tiles[activeIdx]?.dataset.hint ?? '';
+      if (animate && !reducedMotion) {
+        hint.classList.remove('is-switching');
+        void hint.offsetWidth;
+        hint.classList.add('is-switching');
+      }
+    };
+
+    const startCycle = () => {
+      if (reducedMotion) return;
+      window.clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        if (!paused) activate(activeIdx + 1, true);
+      }, 3600);
+    };
+
+    tiles.forEach((tile, idx) => {
+      tile.addEventListener('click', () => {
+        activate(idx, true);
+        startCycle();
+      });
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate(idx, true);
+          startCycle();
+        }
+      });
+    });
+
+    board.addEventListener('mouseenter', () => {
+      paused = true;
+    });
+    board.addEventListener('mouseleave', () => {
+      paused = false;
+    });
+    board.addEventListener('focusin', () => {
+      paused = true;
+    });
+    board.addEventListener('focusout', (e) => {
+      if (!board.contains((e as FocusEvent).relatedTarget as Node | null)) paused = false;
+    });
+
+    startCycle();
+  });
+</script>

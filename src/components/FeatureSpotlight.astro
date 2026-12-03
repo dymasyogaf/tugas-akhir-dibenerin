@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import { HOME_SPOTLIGHT_ITEMS } from '../data/services';
+import { waLink } from '../data/site';
+---
+
+<div class="spotlight-shell" data-spotlight>
+  <div class="spotlight-tabs" role="tablist" aria-label="Keunggulan layanan">
+    {
+      HOME_SPOTLIGHT_ITEMS.map((item, idx) => (
+        <button
+          type="button"
+          class:list={['spotlight-tab', { 'is-active': idx === 0 }]}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-index={idx}
+        >
+          <span class="spotlight-tab-icon">
+            <Icon name={item.icon} size={19} />
+          </span>
+          <span class="spotlight-tab-title">{item.title}</span>
+          <span class="spotlight-chevron" aria-hidden="true">
+            ›
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="spotlight-panel" role="tabpanel">
+    {
+      HOME_SPOTLIGHT_ITEMS.map((item, idx) => (
+        <div
+          class="spotlight-pane"
+          data-pane={idx}
+          hidden={idx !== 0}
+        >
+          <div class="spotlight-panel-top">
+            <span class="spotlight-panel-icon">
+              <Icon name={item.icon} size={22} />
+            </span>
+            <span class="spotlight-step">
+              0{idx + 1} / 0{HOME_SPOTLIGHT_ITEMS.length}
+            </span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <a
+            class="button"
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Diskusikan kebutuhanmu
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((shell) => {
+    const tabs = [...shell.querySelectorAll<HTMLButtonElement>('.spotlight-tab')];
+    const panes = [...shell.querySelectorAll<HTMLElement>('.spotlight-pane')];
+    const panel = shell.querySelector<HTMLElement>('.spotlight-panel');
+    if (!tabs.length || !panes.length || !panel) return;
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panes.forEach((pane, i) => {
+          pane.hidden = i !== idx;
+        });
+        if (!prefersReducedMotion) {
+          panel.classList.remove('is-switching');
+          void panel.offsetWidth;
+          panel.classList.add('is-switching');
+        }
+      });
+    });
+  });
+</script>

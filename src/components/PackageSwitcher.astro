@@ -1,0 +1,75 @@
+---
+import { SKRIPSI_SWITCHER_PACKAGES } from '../data/packages';
+import { waLink } from '../data/site';
+---
+
+<div class="package-switcher" data-package-switcher>
+  <div class="switcher-tabs" role="tablist" aria-label="Paket bimbingan skripsi">
+    {
+      SKRIPSI_SWITCHER_PACKAGES.map((pkg, idx) => (
+        <button
+          type="button"
+          class:list={['switcher-tab', { 'is-active': idx === 0 }]}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-index={idx}
+        >
+          {pkg.tabLabel}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="switcher-panel" role="tabpanel">
+    {
+      SKRIPSI_SWITCHER_PACKAGES.map((pkg, idx) => (
+        <div class="switcher-pane" data-pane={idx} hidden={idx !== 0}>
+          <span class="switcher-badge">Pilihan Paket 0{idx + 1}</span>
+          <h3>{pkg.title}</h3>
+          <p>{pkg.body}</p>
+          <a
+            class="button"
+            href={waLink(
+              `Halo tugasakhir dibenerin! Aku mau tanya tentang ${pkg.title}.`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tanya {pkg.title}
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-package-switcher]').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('.switcher-tab')];
+    const panes = [...box.querySelectorAll<HTMLElement>('.switcher-pane')];
+    const panel = box.querySelector<HTMLElement>('.switcher-panel');
+    if (!tabs.length || !panes.length || !panel) return;
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panes.forEach((pane, i) => {
+          pane.hidden = i !== idx;
+        });
+        if (!prefersReducedMotion) {
+          panel.classList.remove('is-switching');
+          void panel.offsetWidth;
+          panel.classList.add('is-switching');
+        }
+      });
+    });
+  });
+</script>

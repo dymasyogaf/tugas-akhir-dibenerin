@@ -1,0 +1,135 @@
+---
+import { OLAH_DATA_PROCESS_STEPS } from '../data/services';
+---
+
+<div class="interactive-stepper" data-process-stepper>
+  <div class="stepper-nav" role="tablist" aria-label="Proses olah data">
+    {
+      OLAH_DATA_PROCESS_STEPS.map((step, idx) => (
+        <button
+          type="button"
+          class:list={['stepper-btn', { 'is-active': idx === 0 }]}
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-index={idx}
+        >
+          <span class="stepper-num">0{idx + 1}</span>
+          <span class="stepper-title">{step.title}</span>
+          <span class="stepper-progress" aria-hidden="true" />
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="stepper-detail" role="tabpanel">
+    {
+      OLAH_DATA_PROCESS_STEPS.map((step, idx) => (
+        <div class="stepper-pane" data-pane={idx} hidden={idx !== 0}>
+          <span class="switcher-badge">
+            Tahap 0{idx + 1} dari 0{OLAH_DATA_PROCESS_STEPS.length}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-process-stepper]').forEach((stepper) => {
+    const buttons = [...stepper.querySelectorAll<HTMLButtonElement>('.stepper-btn')];
+    const panes = [...stepper.querySelectorAll<HTMLElement>('.stepper-pane')];
+    const detail = stepper.querySelector<HTMLElement>('.stepper-detail');
+    if (!buttons.length || !panes.length || !detail) return;
+
+    let activeIdx = 0;
+    let paused = false;
+    let inView = false;
+    let timerId: number | undefined;
+
+    const restartProgress = (btn: HTMLElement) => {
+      const bar = btn.querySelector<HTMLElement>('.stepper-progress');
+      if (!bar) return;
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    };
+
+    const activate = (idx: number, animate = true) => {
+      activeIdx = (idx + buttons.length) % buttons.length;
+      buttons.forEach((b, i) => {
+        const active = i === activeIdx;
+        b.classList.toggle('is-active', active);
+        b.classList.toggle('is-done', i < activeIdx);
+        b.setAttribute('aria-selected', String(active));
+        if (active) restartProgress(b);
+      });
+      panes.forEach((pane, i) => {
+        pane.hidden = i !== activeIdx;
+      });
+      if (animate && !prefersReducedMotion) {
+        detail.classList.remove('is-switching');
+        void detail.offsetWidth;
+        detail.classList.add('is-switching');
+      }
+    };
+
+    const startCycle = () => {
+      if (prefersReducedMotion) return;
+      window.clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        if (!paused && inView) activate(activeIdx + 1, true);
+      }, 3800);
+    };
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activate(idx, true);
+        startCycle();
+      });
+    });
+
+    stepper.addEventListener('mouseenter', () => {
+      paused = true;
+      stepper.classList.add('is-paused');
+    });
+    stepper.addEventListener('mouseleave', () => {
+      paused = false;
+      stepper.classList.remove('is-paused');
+    });
+    stepper.addEventListener('focusin', () => {
+      paused = true;
+      stepper.classList.add('is-paused');
+    });
+    stepper.addEventListener('focusout', (e) => {
+      if (!stepper.contains(e.relatedTarget as Node | null)) {
+        paused = false;
+        stepper.classList.remove('is-paused');
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView) {
+              restartProgress(buttons[activeIdx]);
+              startCycle();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+      obs.observe(stepper);
+    } else {
+      inView = true;
+      startCycle();
+    }
+  });
+</script>

@@ -1,0 +1,44 @@
+---
+import { TESTIMONIALS } from '../data/testimonials';
+---
+
+<div
+  class="testimonial-marquee"
+  tabindex="0"
+  role="region"
+  aria-label="Testimoni pendampingan, bergulir otomatis"
+>
+  <div class="testimonial-track">
+    {
+      [false, true].map((isDuplicate) => (
+        <div
+          class="testimonial-group"
+          aria-hidden={isDuplicate ? 'true' : undefined}
+          inert={isDuplicate ? true : undefined}
+        >
+          {TESTIMONIALS.map((item) => (
+            <figure class="quote-card">
+              <div class="quote-top">
+                <span class="quote-mark" aria-hidden="true">
+                  “
+                </span>
+                <span class="quote-tag">{item.tag}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <blockquote>“{item.text}”</blockquote>
+              <figcaption>
+                <span class="quote-avatar" aria-hidden="true">
+                  {item.initials}
+                </span>
+                <span class="quote-author">
+                  <strong>{item.author}</strong>
+                  <small>{item.topic}</small>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

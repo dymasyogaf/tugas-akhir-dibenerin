@@ -1,0 +1,125 @@
+---
+import Icon from './Icon.astro';
+
+const NOTES = [
+  {
+    icon: 'book' as const,
+    text: 'Judul ada, tapi belum tahu lanjutnya.',
+    tipPrefix: 'Langkah awal:',
+    tipBold: 'rapikan gap & rumusan masalah.',
+  },
+  {
+    icon: 'chart' as const,
+    text: 'Metode dan olah data masih bikin bingung.',
+    tipPrefix: 'Bahas bareng:',
+    tipBold: 'pilih metode & uji statistik yang pas.',
+  },
+  {
+    icon: 'note' as const,
+    text: 'Revisi datang, arah perbaikannya belum jelas.',
+    tipPrefix: 'Urai catatan:',
+    tipBold: 'kerjakan satu per satu sampai ACC.',
+  },
+];
+---
+
+<div class="code-visual">
+  <div
+    class="problem-board"
+    role="img"
+    aria-label="Mulai dari kendala penelitian: judul, metode, atau revisi. Bahas sesuai kebutuhan."
+  >
+    <p class="problem-caption">Mulai dari yang lagi bikin mentok.</p>
+    <div class="problem-notes">
+      {
+        NOTES.map((note, idx) => (
+          <div
+            class:list={['problem-note', { 'is-active': idx === 0 }]}
+            tabindex="0"
+            role="button"
+            data-tip-prefix={note.tipPrefix}
+            data-tip-bold={note.tipBold}
+          >
+            <Icon name={note.icon} size={22} />
+            <b>{note.text}</b>
+          </div>
+        ))
+      }
+    </div>
+    <div class="problem-stamp" data-problem-stamp>
+      <span>Satu per satu,</span>
+      <b>kita urai bareng.</b>
+    </div>
+  </div>
+</div>
+
+<script>
+  const reducedMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.problem-board').forEach((board) => {
+    const notes = [...board.querySelectorAll<HTMLElement>('.problem-note')];
+    const stamp = board.querySelector<HTMLElement>('[data-problem-stamp]');
+    if (!notes.length || !stamp) return;
+
+    let activeIdx = 0;
+    let paused = false;
+    let timerId: number | undefined;
+
+    const activate = (idx: number, animate = true) => {
+      activeIdx = (idx + notes.length) % notes.length;
+      notes.forEach((n, i) => n.classList.toggle('is-active', i === activeIdx));
+      const note = notes[activeIdx];
+      if (!note) return;
+      const prefix = document.createElement('span');
+      prefix.textContent = note.dataset.tipPrefix ?? '';
+      const bold = document.createElement('b');
+      bold.textContent = note.dataset.tipBold ?? '';
+      stamp.replaceChildren(prefix, bold);
+      if (animate && !reducedMotion) {
+        stamp.classList.remove('is-switching');
+        void stamp.offsetWidth;
+        stamp.classList.add('is-switching');
+      }
+    };
+
+    const startCycle = () => {
+      if (reducedMotion) return;
+      window.clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        if (!paused) activate(activeIdx + 1, true);
+      }, 3600);
+    };
+
+    notes.forEach((note, idx) => {
+      note.addEventListener('click', () => {
+        activate(idx, true);
+        startCycle();
+      });
+      note.addEventListener('mouseenter', () => activate(idx, true));
+      note.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate(idx, true);
+          startCycle();
+        }
+      });
+    });
+
+    board.addEventListener('mouseenter', () => {
+      paused = true;
+    });
+    board.addEventListener('mouseleave', () => {
+      paused = false;
+    });
+    board.addEventListener('focusin', () => {
+      paused = true;
+    });
+    board.addEventListener('focusout', (e) => {
+      if (!board.contains((e as FocusEvent).relatedTarget as Node | null)) paused = false;
+    });
+
+    startCycle();
+  });
+</script>

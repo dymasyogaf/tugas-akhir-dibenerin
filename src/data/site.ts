@@ -2,22 +2,22 @@ export const SITE = {
   name: 'tugasakhir dibenerin',
   url: 'https://tugasakhir.dibenerin.com',
   email: 'tugasakhir@dibenerin.com',
-  whatsappNumber: '6289661209500',
-  whatsappDisplay: '+62 896-6120-9500',
-  hours: '08.00–16.00 WIB · Setiap Hari',
+  whatsappNumber: '6285111488388',
+  whatsappDisplay: '+62 851-1148-8388',
+  hours: '24/7',
   location: 'Yogyakarta, Indonesia',
   defaultDescription:
     'Tugas akhir bikin pusing? Sini, dibenerin. Bimbingan skripsi, olah data, karya tulis ilmiah, dan parafrase. Konsultasi awal gratis.',
   themeColor: '#102a20',
 } as const;
 
-export function waLink(
-  topic = 'Halo tugasakhir dibenerin! Aku mau konsultasi tugas akhir.',
-): string {
-  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(topic)}`;
-}
+const DEFAULT_WA_GREETING =
+  'Halo kak, mau konsultasi terkait tugasakhir.dibenerin.com dong!';
 
-export const WA_DIRECT = `https://wa.me/${SITE.whatsappNumber}`;
+export function waLink(topic?: string): string {
+  const message = topic?.trim() || DEFAULT_WA_GREETING;
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const NAV_LINKS = [
   { href: '/', label: 'Beranda' },

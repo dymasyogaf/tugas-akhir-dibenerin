@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, WA_DIRECT } from '../data/site';
+import { SITE, waLink } from '../data/site';
 ---
 
 <BaseLayout title="Kontak" currentPath="/kontak/" showClosing={false}>
@@ -38,7 +38,7 @@ import { SITE, WA_DIRECT } from '../data/site';
             <div>
               <div class="contact-method-label">WhatsApp aja</div>
               <div class="contact-method-value">
-                <a href={WA_DIRECT} target="_blank" rel="noopener noreferrer">
+                <a href={waLink()} target="_blank" rel="noopener noreferrer">
                   {SITE.whatsappDisplay}
                 </a>
               </div>
@@ -115,7 +115,9 @@ import { SITE, WA_DIRECT } from '../data/site';
       if (!name || !message) {
         const field = form.querySelector(!name ? '#name' : '#message');
         if (field) {
-          field.setCustomValidity('Isi ceritamu dulu, ya.');
+          field.setCustomValidity(
+            !name ? 'Isi nama panggilanmu dulu, ya.' : 'Isi ceritamu dulu, ya.',
+          );
           field.reportValidity();
           field.addEventListener(
             'input',
@@ -125,7 +127,7 @@ import { SITE, WA_DIRECT } from '../data/site';
         }
         return;
       }
-      const text = `Halo tugasakhir dibenerin! Aku ${name}.\nButuh bantuan: ${fields.get('service')}.\n\n${message}`;
+      const text = `Halo kak, aku ${name}. Mau konsultasi soal ${fields.get('service')} dong!\n\n${message}`;
       window.location.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
     });
   }

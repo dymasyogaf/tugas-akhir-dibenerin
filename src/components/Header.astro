@@ -1,5 +1,5 @@
 ---
-import { NAV_LINKS, WA_DIRECT } from '../data/site';
+import { NAV_LINKS, waLink } from '../data/site';
 
 interface Props {
   currentPath: string;
@@ -11,7 +11,11 @@ const { currentPath } = Astro.props;
 <a class="skip" href="#main">Langsung ke isi</a>
 <div class="announcement">
   Tugas akhir nggak harus dipikirin sendirian.{' '}
-  <a href={WA_DIRECT} target="_blank" rel="noopener noreferrer">
+  <a
+    href={waLink('Halo kak, mau cerita & konsultasi soal tugas akhirku dong!')}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
     Cerita dulu, yuk!
   </a>
   <span aria-hidden="true"> ✳</span>

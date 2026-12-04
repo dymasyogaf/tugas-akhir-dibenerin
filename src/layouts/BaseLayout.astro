@@ -123,7 +123,7 @@ const organizationSchema = JSON.stringify({
             });
 
             const cards = sec.querySelectorAll<HTMLElement>(
-              '.feature-card, .service-detail-card, .package-card, .team-card, .article-card, .stepper-btn, .spotlight-tab, .code-visual',
+              '.feature-card, .service-detail-card, .package-card, .team-card, .stepper-btn, .spotlight-tab, .code-visual',
             );
             cards.forEach((card, i) => {
               card.classList.add('anim-stagger');

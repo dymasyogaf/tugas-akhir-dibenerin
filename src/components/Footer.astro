@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { FOOTER_LINKS, SITE, WA_DIRECT, waLink } from '../data/site';
+import { FOOTER_LINKS, SITE, waLink } from '../data/site';
 
 interface Props {
   showClosing?: boolean;
@@ -59,12 +59,12 @@ const { showClosing = true } = Astro.props;
 
     <div>
       <h3>Kontak</h3>
-      <a href={WA_DIRECT} target="_blank" rel="noopener noreferrer">
+      <a href={waLink()} target="_blank" rel="noopener noreferrer">
         {SITE.whatsappDisplay}
       </a>
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       <p>
-        08.00–16.00 WIB · {SITE.location}
+        {SITE.hours} · {SITE.location}
       </p>
     </div>
   </div>
@@ -77,7 +77,7 @@ const { showClosing = true } = Astro.props;
 
 <a
   class="floating-chat"
-  href={WA_DIRECT}
+  href={waLink('Halo kak, mau konsultasi terkait tugasakhir.dibenerin.com dong!')}
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Chat admin di WhatsApp"

@@ -390,11 +390,6 @@ strong {
   background: var(--soft);
 }
 
-.section-alt {
-  background: var(--soft-alt);
-  border-block: 1px solid var(--line);
-}
-
 .section-head {
   max-width: 780px;
   margin-bottom: 32px;

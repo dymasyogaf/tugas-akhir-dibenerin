@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SEARCH_INDEX, SITE, WA_DIRECT } from '../data/site';
+import { SEARCH_INDEX, SITE, waLink } from '../data/site';
 ---
 
 <BaseLayout title="Artikel" currentPath="/artikel/">
@@ -20,7 +20,7 @@ import { SEARCH_INDEX, SITE, WA_DIRECT } from '../data/site';
         </p>
         <a
           class="button"
-          href={WA_DIRECT}
+          href={waLink('Halo kak, mau tanya-tanya soal layanan di tugasakhir.dibenerin.com dong!')}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -127,7 +127,8 @@ import { SEARCH_INDEX, SITE, WA_DIRECT } from '../data/site';
       const name = String(data.get('name') || '').trim();
       const email = String(data.get('email') || '').trim();
       const subject = 'Ikutan newsletter tugasakhir dibenerin';
-      const body = `Halo tugasakhir dibenerin! Aku ${name}.\nAku mau minta info newsletter.\nEmail: ${email}`;
+      const greeting = name ? `Halo kak, aku ${name}.` : 'Halo kak,';
+      const body = `${greeting}\nAku mau minta info newsletter.\nEmail: ${email}`;
       window.location.href = `mailto:${siteEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   });

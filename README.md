@@ -31,6 +31,6 @@ Website resmi **tugasakhir dibenerin** dibangun menggunakan [Astro](https://astr
 
 ## Kontak
 
-- WhatsApp: `+62 896-6120-9500`
+- WhatsApp: `+62 851-1148-8388`
 - Email: `tugasakhir@dibenerin.com`
 - Lokasi: Yogyakarta, Indonesia

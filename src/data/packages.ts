@@ -7,7 +7,6 @@ export interface PricingPackage {
   ctaTopic?: string;
   recommended?: boolean;
   features?: string[];
-  compactMulti?: boolean;
 }
 
 export const HOME_PRIMARY_PACKAGES: PricingPackage[] = [
@@ -18,7 +17,7 @@ export const HOME_PRIMARY_PACKAGES: PricingPackage[] = [
     price: 'Rp 4.000.000',
     priceNote: 'tergantung tingkat kesulitan penyusunan',
     ctaLabel: 'Aku mau bimbingan skripsi',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info bimbingan skripsi, dong.',
+    ctaTopic: 'Halo kak, mau tanya info bimbingan skripsi dong!',
     recommended: true,
     features: [
       'Konsultasi judul penelitian',
@@ -37,7 +36,7 @@ export const HOME_PRIMARY_PACKAGES: PricingPackage[] = [
       'Membantu penyusunan format karya tulis ilmiah sesuai dengan format yang telah ditentukan tempat penerbitan jurnal',
     price: 'Rp. 500.000',
     ctaLabel: 'Aku mau bimbingan KTI',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info bimbingan karya tulis ilmiah, dong.',
+    ctaTopic: 'Halo kak, mau tanya info bimbingan karya tulis ilmiah dong!',
     features: [
       'Panjang maksimal 15 halaman',
       'Sistematika penulisan sesuai dengan kaidah yang ditentukan',
@@ -53,8 +52,7 @@ export const HOME_SECONDARY_PACKAGES: PricingPackage[] = [
       'Untuk Skripsi kita menawarkan layanan konsultasi mengolah dan menganalisis data.',
     price: 'Rp 350.000',
     ctaLabel: 'Bantu olah data skripsiku',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info olah data skripsiku, dong.',
-    compactMulti: true,
+    ctaTopic: 'Halo kak, mau konsultasi olah data skripsiku dong!',
   },
   {
     title: 'Parafrase manual',
@@ -62,7 +60,7 @@ export const HOME_SECONDARY_PACKAGES: PricingPackage[] = [
       'Layanan parafrase manual kita membantu mengurangi persentase plagiarisme dalam draft naskah ilmiah seperti skripsi, karya ilmiah, dan artikel.\n\nTim kita akan mengubah secara manual susunan kata, kalimat, dan paragraf dari sumber tulisan tanpa mengubah maknanya jadi nggak melakukan kecurangan dan bisa dicek keasliannya.',
     price: 'Rp 100.000',
     ctaLabel: 'Aku mau parafrase manual',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info parafrase manual, dong.',
+    ctaTopic: 'Halo kak, mau tanya info parafrase manualnya dong!',
   },
   {
     title: 'Karya tulis ilmiah',
@@ -70,7 +68,7 @@ export const HOME_SECONDARY_PACKAGES: PricingPackage[] = [
       'Membantu penyusunan format karya tulis ilmiah sesuai dengan format yang telah ditentukan tempat penerbitan jurnal',
     price: 'Rp. 500.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info paket karya tulis ilmiah, dong.',
+    ctaTopic: 'Halo kak, mau tanya paket karya tulis ilmiahnya dong!',
     features: [
       'Panjang maksimal 15 halaman',
       'Sistematika penulisan sesuai dengan kaidah yang ditentukan',
@@ -87,7 +85,7 @@ export const HARGA_PRIMARY_PACKAGES: PricingPackage[] = [
     price: 'Rp 3.000.000',
     priceNote: 'tergantung tingkat kesulitan penyusunan',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info paket bimbingan skripsi, dong.',
+    ctaTopic: 'Halo kak, mau tanya paket bimbingan skripsinya dong!',
     recommended: true,
     features: [
       'Konsultasi judul penelitian',
@@ -106,7 +104,7 @@ export const HARGA_PRIMARY_PACKAGES: PricingPackage[] = [
       'Membantu penyusunan format karya tulis ilmiah sesuai dengan format yang telah ditentukan tempat penerbitan jurnal',
     price: 'Rp. 500.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info paket karya tulis ilmiah, dong.',
+    ctaTopic: 'Halo kak, mau tanya paket karya tulis ilmiahnya dong!',
     features: [
       'Panjang maksimal 15 halaman',
       'Sistematika penulisan sesuai dengan kaidah yang ditentukan',
@@ -122,7 +120,7 @@ export const HARGA_SECONDARY_PACKAGES: PricingPackage[] = [
       'Untuk Skripsi kita menawarkan layanan konsultasi mengolah dan menganalisis data.',
     price: 'Rp 350.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info paket olah data, dong.',
+    ctaTopic: 'Halo kak, mau tanya paket olah datanya dong!',
   },
   {
     title: 'Parafrase manual',
@@ -130,7 +128,7 @@ export const HARGA_SECONDARY_PACKAGES: PricingPackage[] = [
       'Layanan parafrase manual kita membantu mengurangi persentase plagiarisme dalam draft naskah ilmiah seperti skripsi, karya ilmiah, dan artikel.\n\nTim kita akan mengubah secara manual susunan kata, kalimat, dan paragraf dari sumber tulisan tanpa mengubah maknanya jadi nggak melakukan kecurangan dan bisa dicek keasliannya.',
     price: 'Rp 100.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info paket parafrase manual, dong.',
+    ctaTopic: 'Halo kak, mau tanya paket parafrase manualnya dong!',
   },
   {
     title: 'Karya tulis ilmiah',
@@ -138,7 +136,7 @@ export const HARGA_SECONDARY_PACKAGES: PricingPackage[] = [
       'Membantu penyusunan format karya tulis ilmiah sesuai dengan format yang telah ditentukan tempat penerbitan jurnal',
     price: 'Rp. 500.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau info paket karya tulis ilmiah, dong.',
+    ctaTopic: 'Halo kak, mau tanya paket karya tulis ilmiahnya dong!',
     features: [
       'Panjang maksimal 15 halaman',
       'Sistematika penulisan sesuai dengan kaidah yang ditentukan',
@@ -152,14 +150,14 @@ export const OLAH_DATA_PACKAGES: PricingPackage[] = [
     title: 'Paket Basic',
     price: 'Rp 350.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau tanya Paket Basic olah data.',
+    ctaTopic: 'Halo kak, mau tanya Paket Basic olah datanya dong!',
     features: ['Statistik Deskriptif', 'Output SPSS', 'Interpretasi', 'Revisi 1x'],
   },
   {
     title: 'Paket Standard',
     price: 'Rp 500.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau tanya Paket Standard olah data.',
+    ctaTopic: 'Halo kak, mau tanya Paket Standard olah datanya dong!',
     recommended: true,
     features: [
       'Uji Validitas & Reliabilitas',
@@ -172,7 +170,7 @@ export const OLAH_DATA_PACKAGES: PricingPackage[] = [
     title: 'Paket Premium',
     price: 'Rp 1.000.000',
     ctaLabel: 'Aku mau paket ini',
-    ctaTopic: 'Halo tugasakhir dibenerin! Aku mau tanya Paket Premium olah data.',
+    ctaTopic: 'Halo kak, mau tanya Paket Premium olah datanya dong!',
     features: [
       'SEM / SPSS/ Analisis Lanjutan Lainnya',
       'Full Bab IV',
